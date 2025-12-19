@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walee Sikander | Real Estate Reimagined</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        :root {
+            --emerald: #008f5d;
+            --black: #050505;
+        }
+        body {
+            background-color: var(--black);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        /* Custom Cursor */
+        #cursor {
+            width: 20px;
+            height: 20px;
+            background: var(--emerald);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        }
+
+        /* Smooth Scroll Container */
+        .scroller { height: 100vh; }
+
+        .reveal-text {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        .property-card {
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .property-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .line-draw {
+            width: 0;
+            height: 1px;
+            background: var(--emerald);
+        }
+
+        /* Hide scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: var(--emerald); }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 p-8 flex justify-between items-baseline mix-blend-difference">
+        <div class="text-xl font-bold tracking-tighter serif">W. SIKANDER</div>
+        <div class="space-x-8 text-xs uppercase tracking-[0.3em]">
+            <a href="#properties" class="hover:text-emerald-400 transition">Portfolio</a>
+            <a href="#philosophy" class="hover:text-emerald-400 transition">Philosophy</a>
+            <a href="mailto:waleesikander@" class="bg-white text-black px-4 py-2 hover:bg-emerald-500 hover:text-white transition">Inquire</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Parallax Background -->
+        <div class="absolute inset-0 z-0 scale-110">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=2000" 
+                 alt="Luxury Home" 
+                 class="w-full h-full object-cover opacity-40 hero-img">
+        </div>
+        
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-6xl md:text-9xl serif mb-6 reveal-text translate-y-20 opacity-0">
+                Real Estate, <br><span class="italic text-emerald-500">Designed</span> With Intention.
+            </h1>
+            <p class="text-sm md:text-lg max-w-xl mx-auto font-light tracking-wide opacity-0 hero-sub">
+                Walee Sikander blends the art of the deal with the science of legacy.
+            </p>
+            <div class="mt-10 opacity-0 hero-btn">
+                <a href="#properties" class="border border-white/30 px-10 py-4 hover:bg-emerald-600 hover:border-emerald-600 transition duration-500 uppercase text-xs tracking-[0.2em]">Explore Properties</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="min-h-screen py-32 px-8 md:px-24 flex flex-col justify-center bg-zinc-950">
+        <div class="grid md:grid-cols-2 gap-20">
+            <div>
+                <span class="text-emerald-500 uppercase tracking-widest text-xs">Our Manifesto</span>
+                <h2 class="text-4xl md:text-6xl serif mt-6 leading-tight">I don't sell square footage. I broker <span class="italic">futures.</span></h2>
+            </div>
+            <div class="flex flex-col justify-center space-y-8 text-gray-400 text-lg font-light leading-relaxed">
+                <p>Real estate is often treated as a transaction. To me, it is the highest form of stewardship. It is where strategy meets sanity.</p>
+                <p>My approach is built on three pillars: Radical transparency, architectural appreciation, and the relentless pursuit of intrinsic value.</p>
+                <div class="line-draw mt-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Showcase (Editorial) -->
+    <section id="properties" class="py-32 px-4 md:px-12">
+        <div class="flex justify-between items-end mb-20 px-4">
+            <h2 class="text-5xl serif">Curated Works</h2>
+            <p class="text-gray-500 uppercase text-[10px] tracking-widest">Scroll to explore</p>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-12 items-center">
+            <!-- Property 1 -->
+<div class="md:col-span-7 property-card group cursor-pointer overflow-hidden">
+    <div class="overflow-hidden aspect-[16/10] bg-zinc-900">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200" 
+             class="w-full h-full object-cover transition duration-700"
+             alt="The Obsidian Pavilion"
+             onerror="this.src='https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200'">
+    </div>
+    <div class="mt-6 flex justify-between items-start">
+        <div>
+            <h3 class="text-2xl serif">The Obsidian Pavilion</h3>
+            <p class="text-gray-400 text-sm mt-2">Modernism / Dubai</p>
+        </div>
+        <span class="text-emerald-500 text-sm">$12,500,000</span>
+    </div>
+</div>
+
+            <!-- Property 2 -->
+            <div class="md:col-span-5 md:mt-32 property-card group cursor-pointer">
+                <div class="overflow-hidden aspect-[4/5]">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover transition duration-700">
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-2xl serif">Ethereal Heights</h3>
+                    <p class="text-gray-400 text-sm mt-2">Minimalism / London</p>
+                </div>
+            </div>
+            
+            <!-- Property 3 -->
+            <div class="md:col-span-4 property-card group cursor-pointer">
+                <div class="overflow-hidden aspect-[3/4]">
+                    <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover transition duration-700">
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-2xl serif">The Glass Atrium</h3>
+                    <p class="text-gray-400 text-sm mt-2">Brutalism / New York</p>
+                </div>
+            </div>
+
+            <!-- Property 4 -->
+            <div class="md:col-span-8 property-card group cursor-pointer">
+                <div class="overflow-hidden aspect-[21/9]">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover transition duration-700">
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-2xl serif">Sanctuary One</h3>
+                    <p class="text-gray-400 text-sm mt-2">Sustainable / Bali</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Differentiator Section -->
+    <section class="py-32 bg-emerald-950/20 px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-sm uppercase tracking-[0.5em] text-emerald-500 mb-12">The Intellectual Edge</h2>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="space-y-4">
+                    <h4 class="serif text-2xl italic">The Process</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Not a listing. A narrative. We build a story for every asset to find the right buyer.</p>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="serif text-2xl italic">Timelessness</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Trends fade. We analyze structural integrity and historical appreciation.</p>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="serif text-2xl italic">Network</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Direct access to off-market portfolios globally. The real deals happen in private.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-48 px-8 text-center bg-black relative">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <h1 class="text-[20vw] font-bold serif text-white whitespace-nowrap overflow-hidden">SIKANDER SIKANDER SIKANDER</h1>
+        </div>
+        <div class="relative z-10">
+            <h2 class="text-5xl md:text-8xl serif mb-12">Let’s talk real estate.</h2>
+            <a href="mailto:waleesikander@" class="text-2xl md:text-4xl text-emerald-500 border-b border-emerald-500 pb-2 hover:text-white hover:border-white transition duration-500">waleesikander@</a>
+            <div class="mt-24 text-[10px] uppercase tracking-[0.5em] text-gray-600">
+                Based Globally — Available for Consultation
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="p-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-[10px] tracking-widest text-gray-500 uppercase">
+        <div>© 2024 Walee Sikander</div>
+        <div class="mt-4 md:mt-0 space-x-8">
+            <a href="#" class="hover:text-white transition">Instagram</a>
+            <a href="#" class="hover:text-white transition">LinkedIn</a>
+            <a href="#" class="hover:text-white transition">Private Journal</a>
+        </div>
+    </footer>
+
+    <script>
+        // GSAP Initialization
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.1,
+                ease: "power2.out"
+            });
+        });
+
+        // Hero Animation
+        const tl = gsap.timeline();
+        tl.to(".reveal-text", { opacity: 1, y: 0, duration: 1.5, ease: "power4.out", stagger: 0.2 })
+          .to(".hero-sub", { opacity: 1, duration: 1 }, "-=1")
+          .to(".hero-btn", { opacity: 1, duration: 1 }, "-=0.8");
+
+        // Parallax Effect
+        gsap.to(".hero-img", {
+            scrollTrigger: {
+                trigger: "section",
+                start: "top top",
+                scrub: true
+            },
+            y: 200,
+            scale: 1.2
+        });
+
+        // Scroll Reveal for sections
+        gsap.utils.toArray('section').forEach(section => {
+            gsap.from(section, {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+        });
+
+        // Line Drawing Animation
+        gsap.to(".line-draw", {
+            width: "100%",
+            duration: 2,
+            scrollTrigger: {
+                trigger: ".line-draw",
+                start: "top 90%"
+            }
+        });
+
+        // Hover effect for cursor
+        document.querySelectorAll('a, .property-card').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                gsap.to(cursor, { scale: 4, background: "rgba(0, 143, 93, 0.2)" });
+            });
+            el.addEventListener('mouseleave', () => {
+                gsap.to(cursor, { scale: 1, background: "#008f5d" });
+            });
+        });
+    </script>
+</body>
+</html>
